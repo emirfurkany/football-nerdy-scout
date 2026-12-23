@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Nerdy</title>
+<script>
+  // Tema seçimi kalıcı (bu bilgisayarda hatırlanır); sayfa çizilmeden uygulanır, ekran yanıp sönmez
+  // Geçersiz bir ad gelirse CSS'te karşılığı olmaz ve varsayılan (Primary Arch) görünür
+  document.documentElement.dataset.theme = localStorage.getItem("fn.theme") || "dark";
+</script>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/taktik.css">
+<link rel="stylesheet" href="/static/scout.css">
+<link rel="stylesheet" href="/static/compare.css">
+<link rel="stylesheet" href="/static/kadro.css">
+<link rel="stylesheet" href="/static/sidenav.css">
+<link rel="stylesheet" href="/static/account.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand-row">
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="sidenav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+    </button>
+    <a href="#" class="brand" id="brand" title="Ana sayfa">Football Nerdy</a>
+    <span id="crumb" class="crumb"></span>
+  </div>
+  <div class="top-right">
+  <div class="theme-menu">
+    <button id="theme-btn" class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-pick"></button>
+    <div id="theme-pick" class="theme-pick" role="radiogroup" aria-label="Tema" hidden></div>
+  </div>
+  <label class="namesearch">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+    <input id="name" type="search" placeholder="Oyuncu adıyla ara" aria-label="Oyuncu adıyla ara">
+  </label>
+  </div>
+</header>
+<!-- Yan menü: soldan açılır. Üç bölüm (Veri havuzu, Taktik, Oyunlar), en altta Hakkında ve Ayarlar -->
+<div id="sidenav-backdrop" class="sidenav-backdrop" hidden></div>
+<nav id="sidenav" class="sidenav" aria-label="Ana menü" hidden>
+  <div class="sn-head">
+    <strong>Football Nerdy</strong>
+    <button id="menu-close" class="sn-close" type="button" aria-label="Menüyü kapat">✕</button>
+  </div>
+  <div class="sn-body">
+    <a href="#" id="nav-home" class="sn-link">Ana sayfa</a>
+    <section class="sn-group">
+      <h3>Veri havuzu</h3>
+      <div class="sn-row">
+        <a href="#" id="nav-players" class="sn-link">Oyuncular</a>
+        <button id="players-toggle" class="sn-toggle" type="button" aria-expanded="false" aria-controls="players-sub" data-title="Oyuncular" aria-label="Oyuncular alt menüsünü aç">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </button>
+      </div>
+      <div id="players-sub" class="sn-sub" hidden>
+        <a href="#" id="nav-sub-list" class="sn-link">Tüm oyuncular</a>
+        <a href="#" id="nav-sub-filter" class="sn-link">Filtrele</a>
+        <a href="#" id="nav-sub-similar" class="sn-link">Benzer oyuncu</a>
+        <span class="sn-link soon" aria-disabled="true" title="Şablonların statları gelince açılacak">Hazır şablonlar <small>çok yakında</small></span>
+        <span class="sn-link soon" aria-disabled="true" title="En az iki sezonluk veri gelince açılacak">Yükselen yıldızlar <small>çok yakında</small></span>
+      </div>
+      <a href="#" id="nav-watch" class="sn-link">İzleme listesi <span id="watch-count" class="navcount" hidden></span></a>
+      <a href="#" id="nav-compare" class="sn-link">Karşılaştırma <span id="cmp-count" class="navcount" hidden></span></a>
+      <a href="#" id="nav-history" class="sn-link">Arama geçmişi</a>
+    </section>
+    <section class="sn-group">
+      <h3>Taktik</h3>
+      <a href="#" id="nav-tactics" class="sn-link">Taktik tahtası</a>
+      <span class="sn-link soon" aria-disabled="true" title="Takım istatistikleri gelince açılacak">Takım profilleri <small>çok yakında</small></span>
+    </section>
+    <section class="sn-group">
+      <h3>Oyunlar</h3>
+      <a href="#" id="nav-squad" class="sn-link">Kadro kurucu</a>
+      <a href="#" id="nav-games" class="sn-link">Günün sorusu</a>
+      <span class="sn-link soon" aria-disabled="true" title="Küçük futbol oyunları ileride eklenecek">Yeni oyunlar <small>çok yakında</small></span>
+    </section>
+  </div>
+  <div class="sn-foot">
+    <a href="#" id="nav-about" class="sn-link">Hakkında</a>
+    <a href="#" id="nav-settings" class="sn-link">Ayarlar</a>
+  </div>
+</nav>
+<main id="home" class="home" hidden>
+  <section class="hero">
+    <h1>Gerçek hayatın FM arama motoru</h1>
+    <p class="muted">Ligler arasında istatistiklere göre gözden kaçan oyuncuları bul.</p>
+    <label class="bigsearch">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="home-q" type="search" placeholder="Oyuncu adı yaz, Enter'a bas" aria-label="Oyuncu adıyla ara">
+    </label>
+    <p id="home-status" class="status"></p>
+  </section>
+  <section class="shortcuts">
+    <button class="shortcut" id="go-list"><strong>Oyuncular</strong><span>Tüm oyuncuları liste halinde gör, stat sütunu ekle, sırala.</span></button>
+    <button class="shortcut" id="go-filter"><strong>Filtrele</strong><span>Lig, mevki, yaş ve stat sınırlarıyla gizli yetenek ara.</span></button>
+    <div class="shortcut static"><strong>Kayıtlı aramalar</strong><div id="home-saved" class="saved"></div></div>
+  </section>
+  <section id="home-lists" class="homelists"></section>
+</main>
+
+<div class="subnav" id="subnav" role="tablist">
+  <button role="tab" id="tab-list" class="on" aria-selected="true">Tüm oyuncular</button>
+  <button role="tab" id="tab-filter" aria-selected="false">Filtrele <span id="filter-count" class="pill" hidden></span></button>
+  <button role="tab" id="tab-similar" aria-selected="false">Benzer oyuncu</button>
+  <button class="soon-tab" disabled aria-disabled="true" title="Şablonların statları gelince açılacak">Hazır şablonlar <small>çok yakında</small></button>
+  <button class="soon-tab" disabled aria-disabled="true" title="En az iki sezonluk veri gelince açılacak">Yükselen yıldızlar <small>çok yakında</small></button>
+</div>
+
+<div id="notready" class="notready" hidden>
+  <h1>Henüz arama tablosu yok</h1>
+  <p>Veri günlük görevle çekiliyor. İlk tur bittiğinde (gunluk.bat ya da baslat.bat) oyuncular burada görünür. Sayfayı sonra yenile.</p>
+</div>
+
+<div class="layout" id="layout">
+  <aside id="panel" class="panel" hidden>
+    <section class="card">
+      <h2>1. Kimleri arıyoruz?</h2>
+      <div class="field">
+        <span class="lbl">Ligler <small>(boş = hepsi)</small></span>
+        <div id="league-chips" class="chips"></div>
+        <select id="league-add" aria-label="Lig ekle"></select>
+        <div class="quick" id="quick-groups"><span>Hızlı seç:</span></div>
+      </div>
+      <div class="grid2">
+        <label class="field"><span class="lbl">Sezon</span><select id="season"></select></label>
+        <div class="field"><label class="field"><span class="lbl">Mevki</span><select id="position"></select></label>
+          <div class="compare" role="radiogroup" aria-label="Kıyaslama">
+            <label title="Oyuncu, havuzdaki bütün oyuncularla (mevki ayırmadan) kıyaslanır"><input type="radio" name="compare" value="all"> Mutlak en iyi</label>
+            <label title="Oyuncu sadece kendi mevkisindekilerle kıyaslanır"><input type="radio" name="compare" value="position"> Mevkisinde sıra dışı</label>
+          </div></div>
+        <label class="field"><span class="lbl">Etiket <small>(roller yaklaşık)</small></span><select id="label"></select></label>
+        <div class="field"><span class="lbl">Yaş</span>
+          <span class="pair"><input id="age-min" type="number" min="14" max="45" placeholder="min" aria-label="En az yaş"><input id="age-max" type="number" min="14" max="45" placeholder="max" aria-label="En çok yaş"></span>
+        </div>
+        <label class="field"><span class="lbl">Dakika (en az)</span><input id="min-minutes" type="number" min="0" step="90" placeholder="0"></label>
+      </div>
+      <label class="check"><input id="include-low" type="checkbox" checked> 900 dk altındakileri de göster (süre uyarısıyla)</label>
+    </section>
+
+    <section class="card">
+      <h2>2. Yüzdelik hangi havuza göre?</h2>
+      <label class="check"><input type="radio" name="pool" value="own" checked> Oyuncunun kendi ligi (aynı mevki)</label>
+      <label class="check"><input type="radio" name="pool" value="selected"> Seçili liglerin hepsi birlikte</label>
+      <label class="check"><input type="radio" name="pool" value="group"> Başka bir lig grubu:
+        <select id="pool-group" aria-label="Havuz lig grubu"></select></label>
+      <p class="hint">Havuz: aynı sezonda en az 900 dakika oynayanlar. Mevki seçiminin altındaki kutudan kıyas seçilir: "Mutlak en iyi" herkesle, "Mevkisinde sıra dışı" sadece kendi mevkisindekilerle. Lig gücü katsayısı henüz yok.</p>
+    </section>
+
+    <section class="card">
+      <div class="row-between"><h2>3. İstatistik filtreleri</h2><span id="filter-n" class="muted"></span></div>
+      <div id="filters"></div>
+      <button id="add-stat" class="dashed">+ İstatistik ekle</button>
+      <div id="picker" class="picker" hidden>
+        <input id="picker-q" type="search" placeholder="Stat adıyla ara (ör. çalım, kilit pas)" aria-label="Stat ara">
+        <div id="picker-list" class="picker-list"></div>
+      </div>
+      <div class="actions">
+        <button id="run" class="primary">Oyuncuları bul</button>
+        <button id="save" class="ghost">Aramayı kaydet</button>
+      </div>
+      <div id="saved" class="saved"></div>
+    </section>
+  </aside>
+
+  <main class="results">
+    <div class="row-between wrap">
+      <div>
+        <h1 id="title">Oyuncular</h1>
+        <p id="summary" class="muted"></p>
+      </div>
+      <div class="tools">
+        <span id="list-tools" class="tools">
+          <select id="l-league" aria-label="Lig"></select>
+          <span class="field"><select id="l-position" aria-label="Mevki"></select>
+            <span class="compare" role="radiogroup" aria-label="Kıyaslama">
+              <label title="Oyuncu, ligdeki bütün oyuncularla (mevki ayırmadan) kıyaslanır"><input type="radio" name="l-compare" value="all"> Mutlak en iyi</label>
+              <label title="Oyuncu sadece kendi mevkisindekilerle kıyaslanır"><input type="radio" name="l-compare" value="position"> Mevkisinde sıra dışı</label>
+            </span></span>
+          <select id="l-label" aria-label="Etiket" title="Rol ya da rozete göre süz (roller yaklaşık)"></select>
+          <select id="l-season" aria-label="Sezon"></select>
+          <button id="l-apply" class="apply">Uygula</button>
+        </span>
+        <button id="columns-btn" class="ghost" aria-expanded="false">+ Stat ekle</button>
+        <button id="groupsort-btn" class="ghost" aria-expanded="false">Grup olarak sırala</button>
+        <button id="csv" class="ghost">Excel'e aktar (CSV)</button>
+      </div>
+    </div>
+    <section id="colpicker" class="colpicker" hidden aria-label="Stat ekle">
+      <div class="row-between wrap">
+        <div><h2>Stat ekle</h2><p class="hint">İşaretlediğin her şey tabloya sütun olur; aynı gruptakiler yan yana durur. Sınır yok, tablo sağa sola kayar.</p></div>
+        <div class="tools"><input id="col-q" type="search" placeholder="Ara (ör. çalım, boy)" aria-label="Sütun ara"><button id="col-reset" class="linkbtn">Varsayılana dön</button><button id="col-close" class="ghost">Kapat</button></div>
+      </div>
+      <div id="col-groups" class="colgroups"></div>
+    </section>
+    <section id="groupsort" class="colpicker" hidden aria-label="Grup olarak sırala">
+      <div class="row-between wrap">
+        <div><h2>Grup olarak sırala</h2><p class="hint">Tablodaki statlardan birlikte sıralamak istediklerini işaretle. Oyuncular bu statlardaki yüzdeliklerinin ortalamasına göre (Birleşik puan) sıralanır.</p></div>
+        <button id="gs-close" class="ghost">Kapat</button>
+      </div>
+      <div id="gs-groups" class="colgroups"></div>
+    </section>
+    <div id="warnings"></div>
+    <div id="combo-bar" class="combo-bar" hidden></div>
+    <div class="tablebox"><table class="t" id="table"><thead></thead><tbody></tbody></table></div>
+    <div class="pager" id="pager"></div>
+    <p class="muted small">Sütun başlığına tıklayınca o stata göre sıralanır, satıra tıklayınca oyuncunun tüm statları açılır. "—": bu stat için veri yok. Turuncu etiket: 900 dakikanın altında, yüzdeliği dikkatle oku.</p>
+  </main>
+</div>
+
+<main id="tactics" class="tactics" hidden aria-label="Taktik tahtası"></main>
+
+<main id="similar" class="scout-page" hidden aria-label="Benzer oyuncu bul">
+  <div class="row-between wrap">
+    <div><h1>Benzer oyuncu bul</h1>
+      <p class="muted">Bir oyuncu seç; stat profili ona en çok benzeyen oyuncular listelensin. Ucuz liglerde gizli yetenek aramak için en güçlü araç.</p></div>
+  </div>
+  <section class="card sim-form">
+    <label class="namesearch sim-pick">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+      <input id="sim-q" type="search" placeholder="Oyuncu seç (adını yaz)" aria-label="Benzerini arayacağın oyuncu">
+    </label>
+    <div class="sim-opts">
+      <label class="field"><span class="lbl">Hangi liglerde?</span><select id="sim-leagues" aria-label="Ligler"></select></label>
+      <div class="field"><span class="lbl">Yaş</span>
+        <span class="pair"><input id="sim-age-min" type="number" min="14" max="45" placeholder="min" aria-label="En az yaş"><input id="sim-age-max" type="number" min="14" max="45" placeholder="max" aria-label="En çok yaş"></span></div>
+      <label class="field"><span class="lbl">Dakika (en az)</span><input id="sim-min" type="number" min="0" step="90" value="900"></label>
+      <div class="field checks">
+        <label class="check"><input id="sim-cheaper" type="checkbox"> Sadece daha düşük katsayılı liglerden</label>
+        <label class="check"><input id="sim-other" type="checkbox"> Kendi ligi hariç</label>
+      </div>
+      <button id="sim-run" class="primary">Benzerleri bul</button>
+    </div>
+  </section>
+  <div id="sim-target"></div>
+  <div id="sim-results"></div>
+  <p class="hint">Nasıl hesaplanır: her stat, aynı sezon ve aynı mevkide tüm liglerin havuzunda (en az 900 dk) yüzdeliğe çevrilir. İki oyuncunun yüzdelikleri arasındaki farkların ağırlıklı ortalaması "fark"tır; benzerlik = 100 − fark. Lig gücü benzerliğe girmez, "daha düşük katsayılı ligler" seçeneğiyle süzülür.</p>
+</main>
+
+<main id="watch" class="scout-page" hidden aria-label="İzleme listesi">
+  <div class="row-between wrap">
+    <div><h1>İzleme listesi</h1>
+      <p class="muted">Takip ettiğin oyuncular, notların, puanın ve etiketlerin. İstediğin kadar liste açabilirsin (ör. Sol bek adayları, Yaz transferi); bir oyuncu birden çok listede olabilir, notu her listede aynıdır.</p></div>
+  </div>
+  <div id="watch-lists" class="wl-bar"></div>
+  <div id="watch-tags" class="chips"></div>
+  <div id="watch-body"></div>
+</main>
+
+<main id="compare" class="scout-page" hidden aria-label="Oyuncu karşılaştır">
+  <div class="row-between wrap">
+    <div><h1>Oyuncu karşılaştır</h1>
+      <p class="muted">2-3 oyuncuyu statları ve yüzdelikleriyle yan yana koy. Her statta önde olan işaretlenir.</p></div>
+    <div class="cmp-opts">
+      <span class="compare" role="radiogroup" aria-label="Yüzdelik havuzu">
+        <label title="Her oyuncu kendi ligi, sezonu ve mevkisindeki oyunculara göre (profil ekranıyla aynı)"><input type="radio" name="cmp-pool" value="own"> Kendi ligi</label>
+        <label title="Aynı sezon ve mevkide bütün ligler tek havuz: farklı liglerden oyuncular aynı ölçekte"><input type="radio" name="cmp-pool" value="all"> Tüm ligler</label>
+      </span>
+      <label class="check"><input id="cmp-only" type="checkbox"> Sadece farkın belirgin olduğu statlar</label>
+    </div>
+  </div>
+  <div id="cmp-slots"></div>
+  <div id="cmp-body" class="cmp-body"></div>
+</main>
+
+<main id="history" class="scout-page" hidden aria-label="Arama geçmişi">
+  <div class="row-between wrap">
+    <div><h1>Arama geçmişi</h1>
+      <p class="muted">Oyuncular ekranında yaptığın aramalar, en yenisi üstte. Tıklayınca arama aynı seçimlerle yeniden açılır. Son 200 arama tutulur.</p></div>
+    <div id="history-tools"></div>
+  </div>
+  <div id="history-body"></div>
+</main>
+
+<main id="squad" class="scout-page" hidden aria-label="Kadro kurucu">
+  <div><h1>Kadro kurucu</h1>
+    <p class="muted">Bir diziliş seç, sistemdeki oyunculardan kendi ilk 11'ini kur. Kadron bu bilgisayarda hatırlanır.</p></div>
+  <div class="sq-layout">
+    <section class="card sq-main">
+      <div class="row-between wrap">
+        <label class="sq-formation"><span class="lbl">Diziliş</span><select id="sq-formation"></select></label>
+        <label class="sq-formation" title="Uyum puanı oyuncuların hangi etiketiyle hesaplansın"><span class="lbl">Etiketler</span><select id="sq-basis"><option value="season">Sezon</option><option value="career">Tüm kariyer</option></select></label>
+        <span id="sq-count" class="muted"></span>
+        <button id="sq-clear" class="ghost" type="button">Kadroyu temizle</button>
+      </div>
+      <div id="sq-pitch" class="sq-pitch"></div>
+    </section>
+    <aside class="sq-side">
+      <section id="sq-slot" class="card" aria-live="polite"></section>
+      <section id="sq-fit" class="card"></section>
+    </aside>
+  </div>
+</main>
+
+<main id="games" class="scout-page" hidden aria-label="Oyunlar">
+  <div><h1>Oyunlar</h1>
+    <p class="muted">Futbol bilgini sına. Kendi ilk 11'ini kur, her gün bir soru çöz; küçük oyunlar zamanla eklenecek.</p></div>
+  <div id="games-body" class="games-body"></div>
+</main>
+
+<main id="about" class="scout-page about" hidden aria-label="Hakkında">
+  <div><h1>Hakkında</h1>
+    <p class="muted">Sitedeki sayılar nereden geliyor, nasıl hesaplanıyor? Buradaki değerler doğrudan sitenin kodundan okunur; hesap değişince bu sayfa da değişir.</p></div>
+  <div id="about-body"></div>
+</main>
+
+<main id="settings" class="scout-page" hidden aria-label="Ayarlar">
+  <div><h1>Ayarlar</h1>
+    <p class="muted">Hesap bilgilerin ve site tercihlerin.</p></div>
+  <div id="settings-body"></div>
+</main>
+
+<dialog id="profile" aria-labelledby="p-name">
+  <div class="dlg-head">
+    <div><h2 id="p-name"></h2><p id="p-sub" class="muted"></p></div>
+    <button id="p-close" class="ghost" aria-label="Kapat">Kapat</button>
+  </div>
+  <div id="p-body"></div>
+</dialog>
+<script src="/static/app.js"></script>
+<script src="/static/account.js"></script>
+<script src="/static/taktik.js"></script>
+<script src="/static/scout.js"></script>
+<script src="/static/compare.js"></script>
+<script src="/static/kadro.js"></script>
+<script src="/static/sidenav.js"></script>
+</body>
+</html>

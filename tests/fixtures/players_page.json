@@ -1,0 +1,37 @@
+{"get":"players","parameters":{"league":"203","season":"2024","page":"1"},"errors":[],"results":3,
+ "paging":{"current":1,"total":2},
+ "response":[
+  {"player":{"id":1001,"name":"A. Kanat","firstname":"Ali","lastname":"Kanat","age":21,
+     "birth":{"date":"2003-05-01","place":"İstanbul","country":"Turkey"},"nationality":"Turkey",
+     "height":"178 cm","weight":"70 kg","injured":false,"photo":"https://example.com/1001.png"},
+   "statistics":[
+    {"team":{"id":10,"name":"Takım A","logo":"https://example.com/10.png"},
+     "league":{"id":203,"name":"Süper Lig","country":"Turkey","season":2024},
+     "games":{"appearences":30,"lineups":28,"minutes":2430,"number":7,"position":"Attacker","rating":"7.12","captain":false},
+     "substitutes":{"in":2,"out":10,"bench":3},
+     "shots":{"total":60,"on":30},"goals":{"total":9,"conceded":0,"assists":7,"saves":null},
+     "passes":{"total":900,"key":54,"accuracy":81},"tackles":{"total":20,"blocks":2,"interceptions":8},
+     "duels":{"total":300,"won":150},"dribbles":{"attempts":120,"success":70,"past":null},
+     "fouls":{"drawn":40,"committed":15},"cards":{"yellow":3,"yellowred":0,"red":0},
+     "penalty":{"won":1,"commited":null,"scored":0,"missed":0,"saved":null}},
+    {"team":{"id":10,"name":"Takım A","logo":null},
+     "league":{"id":206,"name":"Türkiye Kupası","country":"Turkey","season":2024},
+     "games":{"appearences":2,"minutes":180,"position":"Attacker"}}
+   ]},
+  {"player":{"id":1002,"name":"B. Forvet","firstname":"Burak","lastname":"Forvet","age":25,
+     "birth":{"date":"1999-01-10"},"nationality":"Turkey","height":null,"weight":null,"photo":null},
+   "statistics":[
+    {"team":{"id":11,"name":"Takım B","logo":null},
+     "league":{"id":203,"name":"Süper Lig","season":2024},
+     "games":{"appearences":25,"lineups":20,"minutes":1800,"position":"Attacker","rating":"6.90"},
+     "shots":{"total":50,"on":20},"goals":{"total":12,"assists":2},
+     "passes":{"total":400,"key":20,"accuracy":"70%"},"tackles":{"total":5},
+     "duels":{"total":200,"won":80},"dribbles":{"attempts":30,"success":10},
+     "fouls":{"drawn":20,"committed":30},"cards":{"yellow":6,"red":1},"penalty":{"scored":3,"missed":1}}
+   ]},
+  {"player":{"id":1003,"name":"C. Yedek","age":19,"birth":{"date":null},"nationality":"Turkey"},
+   "statistics":[
+    {"team":{"id":10,"name":"Takım A"},"league":{"id":203,"season":2024},
+     "games":{"appearences":0,"minutes":0,"position":"Attacker"},"goals":{"total":0}}
+   ]}
+ ]}

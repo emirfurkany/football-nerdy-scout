@@ -1,0 +1,19 @@
+.env
+/data/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+logs/
+# İşletim sistemi ve editör dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+# Ekran görüntüleri ve geçici dosyalar repoya girmesin
+*.png
+*.zip
+*.bundle
+# README görselleri repoda kalsın
+!docs/img/*.png

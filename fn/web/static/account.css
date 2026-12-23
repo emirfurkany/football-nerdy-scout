@@ -1,0 +1,47 @@
+/* Üyelik: yan menünün en altındaki hesap düğmesi, giriş/kayıt penceresi, arama geçmişi */
+.acct{position:relative;margin-top:8px;padding-top:10px;border-top:1px solid var(--line)}
+.acct-btn{width:100%;display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--field-line);border-radius:10px;padding:6px 10px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.acct-btn:hover{border-color:var(--green)}
+.acct-ico{font-size:14px;line-height:1}
+.acct-av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--green);color:var(--surface);font-size:12px;font-weight:700}
+.acct-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.acct-menu{position:absolute;left:0;right:0;bottom:calc(100% + 6px);z-index:60;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px var(--shadow);padding:6px;display:flex;flex-direction:column}
+.acct-menu[hidden]{display:none}
+.acct-who{display:flex;flex-direction:column;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.acct-menu button{background:none;border:none;text-align:left;padding:8px 10px;border-radius:8px;color:var(--ink);font-size:13px;cursor:pointer}
+.acct-menu button:hover,.acct-menu button:focus-visible{background:var(--field)}
+
+.auth-dlg{width:min(440px,94vw)}
+.auth-body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:12px}
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.auth-form .field{display:flex;flex-direction:column;gap:4px}
+.auth-form input{width:100%}
+.auth-reason{margin:0;font-weight:600;color:var(--accent-text)}
+.auth-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+
+.hist-t td{vertical-align:middle}
+.hist-t td .linkbtn{text-align:left;white-space:normal;line-height:1.4}
+.hist-t .nowrap{white-space:nowrap}
+.hist-t td.num{text-align:right;white-space:nowrap}
+#history-body{display:flex;flex-direction:column;gap:12px}
+.auth-actions .primary{flex:0 0 auto;padding:9px 18px}
+.auth-dlg .auth-actions .primary{flex:1}
+
+/* İzleme listeleri: liste sekmeleri */
+.wl-bar{display:flex;flex-direction:column;gap:6px}
+.wl-chips .chip{border:1px solid transparent}
+.wl-chips .chip.on{background:var(--green);color:var(--on-accent)}
+.wl-chips .chip.add{background:none;border:1px dashed var(--field-line);color:var(--muted)}
+.wl-chips .chip.add:hover{color:var(--accent-text);border-color:var(--green)}
+.wl-tools{display:flex;gap:14px}
+
+/* Şifremi unuttum ve e-posta doğrulama */
+.auth-forgot{align-self:flex-start;font-size:13px;margin-top:-4px}
+.verify-box{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.verify-box p{margin:0}
+.verify-ok{color:var(--accent-text);font-weight:600;font-size:13px}
+.verify-no{color:var(--warn);font-weight:600;font-size:13px}
+.uname-note{min-height:1em}
+.uname-note.ok{color:var(--accent-text)}
+.uname-note.bad{color:var(--warn)}
+.auth-verify-msg{margin:0;padding:10px 12px;border-radius:10px;background:var(--field);font-size:13px}

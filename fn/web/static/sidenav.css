@@ -1,0 +1,90 @@
+/* Yan menü (soldan açılır) ve Oyunlar / Hakkında / Ayarlar sayfaları.
+   Sadece tema değişkenleri kullanılır; her temada kendiliğinden uyar. */
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;
+  background:var(--field);border:1px solid var(--field-line);color:var(--ink);cursor:pointer}
+.menu-btn:hover,.menu-btn[aria-expanded="true"]{border-color:var(--green);color:var(--accent-text)}
+.crumb{color:var(--muted);font-size:13px;font-weight:600}
+.crumb:not(:empty)::before{content:"/";margin-right:10px;color:var(--faint);font-weight:400}
+
+.sidenav-backdrop{position:fixed;inset:0;z-index:90;background:var(--backdrop);opacity:0;transition:opacity .2s}
+.sidenav-backdrop.open{opacity:1}
+.sidenav{position:fixed;top:0;left:0;bottom:0;z-index:100;width:min(300px,86vw);display:flex;flex-direction:column;
+  background:var(--surface);border-right:1px solid var(--line);box-shadow:8px 0 32px var(--shadow);
+  transform:translateX(-102%);transition:transform .2s ease}
+.sidenav.open{transform:none}
+@media (prefers-reduced-motion:reduce){.sidenav,.sidenav-backdrop{transition:none}}
+.sn-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);font-size:17px}
+.sn-close{background:none;border:none;color:var(--muted);font-size:16px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.sn-close:hover{color:var(--ink);background:var(--field)}
+.sn-body{flex:1;overflow-y:auto;padding:10px 10px 16px;display:flex;flex-direction:column;gap:6px}
+.sn-group{display:flex;flex-direction:column;gap:2px;padding-top:10px}
+.sn-group h3{margin:0 0 4px;padding:0 10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.sn-link{display:flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600}
+a.sn-link:hover{background:var(--mint-2)}
+a.sn-link.active{background:var(--mint);color:var(--accent-text);box-shadow:inset 3px 0 0 var(--green)}
+.sn-link.soon{color:var(--faint);font-weight:500;cursor:not-allowed}
+.sn-link.soon small{font-size:10px;text-transform:uppercase;letter-spacing:.04em;border:1px dashed var(--field-line);border-radius:999px;padding:1px 6px;margin-left:auto}
+.sn-link .navcount{margin-left:auto}
+.sn-foot{border-top:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px}
+.sn-foot .sn-link{font-weight:500;color:var(--muted)}
+.sn-foot a.sn-link.active{color:var(--accent-text)}
+
+/* Oyunlar */
+.games-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start}
+
+/* Hakkında */
+.about{max-width:1100px}
+#about-body{display:flex;flex-direction:column;gap:14px}
+.about-card{display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}
+.about-card h2{font-size:18px}
+.about-card h3{margin:6px 0 0;font-size:14px}
+.about-card p{margin:0;line-height:1.6}
+.about-toc{display:flex;flex-wrap:wrap;gap:6px}
+.about-toc a{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink)}
+.about-toc a:hover{border-color:var(--green);color:var(--accent-text)}
+.about-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.6}
+.about-t td{vertical-align:top}
+.about-t td.num{text-align:right;white-space:nowrap}
+.coefbar{display:inline-block;min-width:110px;padding:2px 8px;border-radius:6px;text-align:right;
+  background:linear-gradient(90deg,var(--mint) var(--w),transparent var(--w));border:1px solid var(--line)}
+.about-weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.aw{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--field)}
+.aw h4{margin:0 0 6px;font-size:13px}
+.aw ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px;font-size:12px}
+.aw li{display:flex;justify-content:space-between;gap:8px}.aw li b{color:var(--accent-text)}
+.role-pos{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--field)}
+.about-more.role-pos summary{margin-bottom:0}.about-more.role-pos[open] summary{margin-bottom:8px}
+.role-def{display:flex;flex-direction:column;gap:6px;margin:6px 0 12px}.role-def h4{margin:0;font-size:14px;display:flex;gap:8px;align-items:center}
+.role-t{table-layout:fixed;width:100%}.role-t th:nth-child(1){width:44%}.role-t th:nth-child(2){width:12%}.role-t th:nth-child(3){width:20%}.role-t th:nth-child(4){width:24%}
+.role-t th{padding:10px 12px}.role-t tbody tr{cursor:default}
+.role-t th:nth-child(2),.role-t th:nth-child(3){text-align:right}
+.about-more summary{cursor:pointer;font-weight:600;color:var(--accent-text);margin-bottom:8px}
+
+/* Ayarlar */
+#settings-body{display:flex;flex-direction:column;gap:14px;max-width:900px}
+.settings-account{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.settings-account input:disabled{opacity:.7;cursor:not-allowed}
+.settings-themes{display:flex;flex-direction:column;gap:10px}
+.settings-themes h4{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.settings-themes button{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600;text-align:left}
+.settings-themes button[aria-checked="true"]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.settings-local{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.settings-local b{color:var(--accent-text)}
+.about-card .soon-row .primary{flex:0 0 auto;padding:9px 18px}
+.about-card .primary:disabled{opacity:.45;cursor:not-allowed}
+
+/* Oyuncular alt menüsü (oka basınca açılır) */
+.sn-row{display:flex;align-items:center;gap:2px}
+.sn-row .sn-link{flex:1}
+.sn-toggle{flex:none;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;
+  background:none;border:none;color:var(--muted);cursor:pointer}
+.sn-toggle:hover{background:var(--mint-2);color:var(--ink)}
+.sn-toggle svg{transition:transform .15s}
+.sn-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.sn-sub{display:flex;flex-direction:column;gap:1px;margin:2px 0 4px 14px;padding-left:8px;border-left:1px solid var(--line)}
+.sn-sub .sn-link{padding:7px 10px;font-size:13px;font-weight:500}
+.sn-sub a.sn-link.active{font-weight:600}
+.sn-sub .sn-link.sep{margin-top:6px;position:relative}
+.sn-sub .sn-link.sep::before{content:"";position:absolute;left:10px;right:10px;top:-4px;border-top:1px solid var(--line)}
+/* Hakkında ve Ayarlar alt menüleri açıkken alt kısım ekranın yarısını geçmez, kendi içinde kayar */
+.sn-foot{max-height:45vh;overflow-y:auto}

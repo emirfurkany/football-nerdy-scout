@@ -1,0 +1,117 @@
+/* Taktik tahtası. Renkler tema seçicinin değişkenlerinden gelir (style.css). */
+.tactics{max-width:1600px;margin:0 auto;padding:20px 28px;display:flex;flex-direction:column;gap:14px}
+.tac-top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.tac-top p{margin:4px 0 0}.tac-top h1{font-size:22px}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{background:none;border:none;border-radius:7px;padding:8px 14px;cursor:pointer;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--green);color:var(--on-accent)}
+.seg button:not(.on):hover{color:var(--ink);background:var(--surface-2)}
+
+.tac-teams{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tac-team{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.tac-team input,.tac-team select,.tac-editor input{background:var(--field);border:1px solid var(--field-line);border-radius:6px;padding:5px 8px}
+.tac-team input{width:150px}
+.tac-team-actions{display:flex;gap:8px;margin-left:auto}
+.tac-teams .linkbtn{background:none;border:none;color:var(--accent-text);cursor:pointer;padding:4px;font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.dot.t0{background:var(--green)}.dot.t1{background:var(--ink)}
+
+.tac-main{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.tac-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tac-tools{display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;position:sticky;top:10px;width:128px}
+.tac-tools hr{border:none;border-top:1px solid var(--line);margin:4px 0;width:100%}
+.tool{display:flex;align-items:center;justify-content:center;gap:8px;height:38px;background:none;border:1px solid transparent;border-radius:8px;color:var(--muted);cursor:pointer}
+.tool:hover:not(:disabled){background:var(--surface-2);color:var(--ink)}
+.tool.on{background:var(--mint);border-color:var(--green);color:var(--accent-text)}
+.tool:disabled{opacity:.35;cursor:default}
+.tac-tools{display:grid;grid-template-columns:1fr 1fr 1fr;align-content:start}
+.tac-tools hr,.tac-tools .swatches,.tac-tools .tool.wide,.tac-tools .zone-opts{grid-column:1/-1}
+.tool.wide{justify-content:flex-start;padding:0 10px;font-weight:600;font-size:13px}
+.swatches{display:flex;gap:6px;justify-content:center;padding:4px 0}
+.sw{width:20px;height:20px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--field-line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--ink)}
+.zone-opts{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted);padding:2px 4px 4px}
+.zone-opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+
+.tac-board{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tac-layers{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.tac-layers .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-right:4px}
+.tac-layers .chip{font-size:12px;background:var(--surface);border:1px solid var(--field-line);border-radius:999px;padding:4px 10px;cursor:pointer;color:var(--muted)}
+.tac-layers .chip.on{border-color:var(--green);color:var(--accent-text);background:var(--mint)}
+.tac-layers select{margin-left:auto;font-size:12px;background:var(--field);border:1px solid var(--field-line);border-radius:6px;padding:4px 8px;color:var(--faint)}
+.tac-svgwrap{position:relative;padding:8px}
+.tac-pitch{display:block;margin:0 auto;width:min(100%,calc((100vh - 130px) * var(--ar,1.5)));min-width:min(100%,420px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.tac-notice{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--warn-line);padding:6px 12px;font-size:12px}
+
+/* saha */
+.tac-pitch .stripe.a{fill:var(--surface-2)}.tac-pitch .stripe.b{fill:var(--surface-3)}
+.tac-pitch .pl{fill:none;stroke:var(--muted);stroke-width:.3;opacity:.75}
+.tac-pitch .spot{fill:var(--muted);opacity:.75}
+.tac-pitch .goal{fill:none;stroke:var(--muted);stroke-width:.3;opacity:.75}
+.tac-zones .zline{stroke:var(--ink);stroke-width:.22;stroke-dasharray:1 .8;opacity:.45}
+.tac-zones .zlane{stroke:var(--accent-text);stroke-width:.22;stroke-dasharray:.4 .6;opacity:.7}
+.tac-zones .znum{fill:var(--ink);opacity:.3;font-size:1.5px;font-weight:400}
+.tac-zones .zfill.a{fill:var(--green);opacity:.2}.tac-zones .zfill.b{fill:var(--ink);opacity:.1}
+.tac-pitch{--gold:#FACC15}[data-theme="light-kagit"] .tac-pitch{--gold:#8A6400}
+.tac-zones .zfill.gold{fill:var(--gold);opacity:.25}
+.tac-zones .zlabel{font-size:1.6px;font-weight:500;letter-spacing:.04px;text-anchor:middle;paint-order:stroke;stroke:var(--surface);stroke-width:.25}
+.tac-zones .zlabel.mid{dominant-baseline:central;opacity:.85}
+.tac-zones .zlabel.a{fill:var(--accent-text)}.tac-zones .zlabel.b{fill:var(--ink);opacity:.8}.tac-zones .zlabel.gold{fill:var(--gold)}
+
+/* oyuncular */
+.pl-tok{cursor:grab}
+.pl-tok .body{stroke:var(--bg);stroke-width:.35}
+.pl-tok.t0 .body{fill:var(--green)}.pl-tok.t0 .num{fill:var(--on-accent)}
+.pl-tok.t1 .body{fill:var(--ink)}.pl-tok.t1 .num{fill:var(--bg)}
+.pl-tok .num{font-size:1.9px;font-weight:600;text-anchor:middle}
+.pl-tok .name{font-size:1.45px;font-weight:500;letter-spacing:.03px;text-anchor:middle;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:.3;stroke-linejoin:round}
+.pl-tok .ring{fill:none;stroke:none}
+.pl-tok.sel .ring{stroke:var(--accent-text);stroke-width:.35;stroke-dasharray:.8 .5}
+.pl-tok:hover .ring{stroke:var(--muted);stroke-width:.25}
+.tac-pitch:not([data-tool="select"]) .tac-players{pointer-events:none}
+.tac-pitch:not([data-tool="select"]){cursor:crosshair}
+.tac-pitch[data-tool="eraser"]{cursor:not-allowed}
+.tac-pitch[data-tool="eraser"] .tac-draw [data-di]:hover{opacity:.45;cursor:pointer}
+
+/* çizimler */
+.tac-draw{pointer-events:none}
+.tac-pitch[data-tool="select"] .tac-draw,.tac-pitch[data-tool="eraser"] .tac-draw{pointer-events:auto}
+.dr.line{fill:none;stroke-width:.5;stroke-linecap:round;stroke-linejoin:round}
+.dr.line.dashed{stroke-dasharray:1.4 1}
+.dr.area{fill-opacity:.2;stroke-width:.35;stroke-dasharray:1 .6}
+.dsel .dr{filter:drop-shadow(0 0 .6px var(--ink))}
+.tac-pitch[data-tool="select"] .tac-draw [data-di]{cursor:move}
+
+/* seçili oyuncu */
+.tac-editor{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+.tac-editor input.num{width:64px}.tac-editor input[type=text]{width:220px}
+.tac-editor .linkbtn{background:none;border:none;color:var(--accent-text);cursor:pointer;margin-left:auto}
+
+/* yedek kulübesi */
+.tac-bench{user-select:none;-webkit-user-select:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:10px}
+.bench-team{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.bench-head{display:flex;align-items:center;gap:8px}
+.bench-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.bench-chip{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;cursor:grab;touch-action:none;min-width:0}
+.bench-chip:hover{border-color:var(--field-line)}
+.bench-chip.sel{border-color:var(--green);box-shadow:0 0 0 2px var(--ring)}
+.bench-chip .bn{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.bench-chip.t0 .bn{background:var(--green);color:var(--on-accent)}.bench-chip.t1 .bn{background:var(--ink);color:var(--bg)}
+.bench-chip .bname{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.bench-ghost{position:fixed;z-index:50;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;pointer-events:none;box-shadow:0 4px 14px var(--shadow)}
+.bench-ghost.t0{background:var(--green);color:var(--on-accent)}.bench-ghost.t1{background:var(--ink);color:var(--bg)}
+
+@media (max-width:800px){
+  .tactics{padding:14px}
+  .tac-main{grid-template-columns:1fr}
+  .tac-tools{position:static;width:auto;grid-template-columns:repeat(auto-fill,minmax(40px,1fr))}
+  .tac-bench{grid-template-columns:1fr}
+}
+
+/* kaynak seçimi, gerçek takımlar, rezervler */
+.tac-segs{display:flex;flex-wrap:wrap;gap:8px}
+.tac-team select{max-width:220px}
+.tac-team-actions select{background:var(--field);border:1px solid var(--field-line);border-radius:6px;padding:7px 8px}
+.tac-note{flex-basis:100%;margin:0;font-size:13px;color:var(--warn)}
+.bench-head.sub{margin-top:2px}
+.bench-row.reserves .bench-chip{background:var(--surface);border-style:dashed}

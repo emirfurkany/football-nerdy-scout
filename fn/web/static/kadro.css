@@ -1,0 +1,71 @@
+/* Kadro kurucu. Sadece tema değişkenleri; her temada kendiliğinden uyar. */
+.sq-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:14px;align-items:start}
+.sq-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sq-side h2{margin:0;font-size:16px}.sq-side h3{margin:0;font-size:13px;color:var(--muted)}.sq-side p{margin:0;line-height:1.5}
+.sq-formation{display:flex;align-items:center;gap:8px}
+#sq-count{margin-right:auto}
+#sq-clear:disabled{opacity:.45;cursor:not-allowed}
+
+.sq-pitch{position:relative;width:100%;max-width:min(680px,calc((100vh - 150px) * .85));min-height:440px;margin:0 auto;aspect-ratio:68/80;border-radius:10px;overflow:hidden;
+  border:2px solid var(--field-line);background:repeating-linear-gradient(var(--surface-2) 0 10%,var(--surface-3) 10% 20%)}
+.sq-lines i{position:absolute;border:1.5px solid var(--muted);opacity:.35}
+.sq-lines .half{left:0;right:0;top:50%;border-width:1.5px 0 0}
+.sq-lines .circle{left:50%;top:50%;width:26%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%)}
+.sq-lines .box{left:20%;right:20%;height:15%}.sq-lines .six{left:36%;right:36%;height:5.5%}
+.sq-lines .top{top:0;border-top:0}.sq-lines .bottom{bottom:0;border-bottom:0}
+.sq-slot{position:absolute;transform:translate(-50%,-50%);width:19%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:none;padding:2px;color:var(--ink);cursor:pointer;font:inherit;border-radius:10px}
+.sq-dot{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--surface);border:2px dashed var(--faint);color:var(--muted)}
+.sq-slot:not(.filled) .sq-dot{font-size:20px;font-weight:500}
+.sq-slot.filled .sq-dot{background:var(--green);border:2px solid var(--green);color:var(--on-accent)}
+.sq-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.sq-slot:not(.filled) .sq-name{color:var(--muted);font-weight:500}
+.sq-slot:hover .sq-dot{border-color:var(--accent-hover)}
+.sq-slot.on .sq-dot{box-shadow:0 0 0 4px var(--ring)}.sq-slot.on .sq-name{border-color:var(--green)}
+.sq-slot:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sq-pitch.swapping .sq-slot:not(.on) .sq-dot{border:2px dashed var(--ink)}
+
+.sq-current{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sq-current .linkbtn{padding:0}
+.sq-actions{display:flex;gap:8px;margin-top:4px}.sq-actions .on{border-color:var(--green);color:var(--accent-text)}
+.sq-side .namesearch{min-width:0}.sq-side .namesearch .suggest{min-width:0;left:0}
+.sq-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.sq-filters select{width:100%;color:var(--ink);background:var(--field)}
+.sq-filters select:disabled{opacity:.5}.sq-filters .check{grid-column:1/-1}
+.sq-list{max-height:340px;overflow-y:auto;margin:0 -6px}
+.sq-list .sg{color:var(--ink)}
+.sq-list .sg strong{display:flex;justify-content:space-between;gap:8px;width:100%}.sq-list .sg b{color:var(--accent-text)}
+#sq-fit>.linkbtn{align-self:flex-start;padding:0}
+.sq-score{display:flex;align-items:baseline;gap:6px}.sq-score b{font-size:44px;line-height:1;color:var(--accent-text)}
+.sq-parts,.sq-warns{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.sq-parts li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--soft);padding-bottom:6px}
+.sq-parts small{display:block}
+.sq-tip{background:var(--mint-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+.sq-warns li{border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:0 6px 6px 0;padding:6px 10px}
+.sq-warns li.bad{border-color:var(--bad);background:var(--bad-bg)}
+.sq-warns small{display:block;color:var(--muted)}
+
+/* Sezon / tüm kariyer etiketleri (profil ve kadro kurucu) */
+.lbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.lbox>div{border:1px solid var(--line);border-radius:8px;background:var(--field);padding:8px 10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.lbox h3{margin:0;font-size:12px;color:var(--muted)}.lbox .soon-chip{margin-left:0}
+.lbox>p{grid-column:1/-1;margin:0}
+.lb-badge{font-size:11px;background:var(--mint);color:var(--accent-text);border-radius:4px;padding:1px 6px}
+.sq-labels{width:100%;margin-top:4px}
+
+/* Hakkında: uyum tabloları */
+.fit-t td:not(:first-child),.fit-t th:not(:first-child){text-align:center;padding:6px 8px}
+.fit-t th{white-space:normal;font-size:12px;vertical-align:bottom}
+.fit-t tbody tr{cursor:default}
+.fit-t .grp td{background:var(--surface-2);font-weight:700;font-size:12px;text-align:left}
+.fit-v{display:inline-block;min-width:34px;border-radius:6px;padding:2px 4px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--faint)}
+.fit-v.v100{background:var(--good-bg);color:var(--good);font-weight:700}.fit-v.v75{color:var(--good)}
+.fit-v.v50{background:var(--warn-bg);color:var(--warn)}
+.fit-v.v20,.fit-v.v25{color:var(--bad)}
+
+@media (max-width:960px){.sq-layout{grid-template-columns:1fr}}
+@media (max-width:560px){.sq-pitch{min-height:0}.sq-dot{width:32px;height:32px;font-size:10px}.sq-name{font-size:10px;padding:1px 4px}}
+
+/* Yaklaşık roller: etiket yanındaki işaret, uyarı satırı ve Hakkında tablosu */
+.approx-chip{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--warn);background:var(--warn-bg);border-radius:4px;padding:0 6px;margin-left:6px}
+.approx-note{border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:0 6px 6px 0;padding:6px 10px}
+.approx-t td{vertical-align:top}
+.role-cell{min-width:170px}

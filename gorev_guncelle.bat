@@ -1,0 +1,15 @@
+@echo off
+REM Otomatik gorevi saatte bir calisacak sekilde gunceller ve bugunun turunu baslatir.
+chcp 65001 >nul
+cd /d "%~dp0"
+if not exist logs mkdir logs
+set PYTHONIOENCODING=utf-8
+echo [1/2] Otomatik gorev guncelleniyor...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$a = New-ScheduledTaskAction -Execute '%~dp0gunluk.bat' -WorkingDirectory '%~dp0'; $t = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Hours 1); $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 2); Register-ScheduledTask -TaskName 'Football Nerdy gunluk veri' -Action $a -Trigger $t -Settings $s -Force | Out-Null; Write-Host '  Gorev kuruldu: bilgisayar acikken her saat basi kontrol eder, gunluk hak bitince bekler.'"
+echo [2/2] Bugunun turu basliyor. Yaklasik 10 dakika surer, pencereyi kapatma.
+.venv\Scripts\python -m fn daily >> logs\gunluk.log 2>&1
+.venv\Scripts\python -m fn status > logs\durum.txt 2>&1
+type logs\durum.txt
+echo.
+echo Bitti.
+pause
